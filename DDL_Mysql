@@ -1,0 +1,38 @@
+CREATE DATABASE pd_Emanuel_Gaviria_Lovelace;
+
+USE pd_Emanuel_Gaviria_Lovelace;
+
+CREATE TABLE clients (
+	client_id INT PRIMARY KEY AUTO_INCREMENT,
+    client_name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    identification VARCHAR(20) NOT NULL UNIQUE,
+    address VARCHAR(100) NOT NULL,
+    phone VARCHAR(20) NOT NULL UNIQUE
+);
+
+CREATE TABLE platform (
+	id_plat INT PRIMARY KEY AUTO_INCREMENT,
+	platform_name VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE transactions (
+    trans_id INT PRIMARY KEY AUTO_INCREMENT,
+    trans_date DATE NOT NULL,
+    amount INT NOT NULL CHECK (amount > 0),
+    state ENUM('pending', 'failed', 'completed') NOT NULL,
+    trans_type VARCHAR(20),
+    id_plat INT NOT NULL,
+    client_id INT NOT NULL,
+    FOREIGN KEY (id_plat) REFERENCES platform(id_plat),
+    FOREIGN KEY (client_id) REFERENCES clients(client_id)
+);
+
+CREATE TABLE bills(
+    bill_id INT PRIMARY KEY AUTO_INCREMENT,
+    period DATE NOT NULL,
+    invoiced_bill INT NOT NULL, CHECK (invoiced_bill > 0),
+    amount_pay INT NOT NULL, CHECK (amount_pay > 0),
+    trans_id INT NOT NULL,
+    FOREIGN KEY (trans_id) REFERENCES transactions(trans_id)
+);
